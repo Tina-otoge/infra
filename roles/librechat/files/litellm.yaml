@@ -6,36 +6,36 @@ model_list:
     litellm_params:
       model: mistral/mistral-large-latest
       api_key: os.environ/MISTRAL_API_KEY
-  - model_name: mistral/small-latest
-    model_info:
-      display_name: Mistral Small
-    litellm_params:
-      model: mistral/mistral-small-latest
-      api_key: os.environ/MISTRAL_API_KEY
-  - model_name: mistral/ministral-14b-latest
-    model_info:
-      display_name: Ministral 14B
-    litellm_params:
-      model: mistral/ministral-14b-latest
-      api_key: os.environ/MISTRAL_API_KEY
-  - model_name: mistral/ministral-8b-latest
-    model_info:
-      display_name: Ministral 8B
-    litellm_params:
-      model: mistral/ministral-8b-latest
-      api_key: os.environ/MISTRAL_API_KEY
-  - model_name: mistral/ministral-3b-latest
-    model_info:
-      display_name: Ministral 3B
-    litellm_params:
-      model: mistral/ministral-3b-latest
-      api_key: os.environ/MISTRAL_API_KEY
-  - model_name: mistral/codestral-latest
-    model_info:
-      display_name: Codestral
-    litellm_params:
-      model: mistral/codestral-latest
-      api_key: os.environ/MISTRAL_API_KEY
+  # - model_name: mistral/small-latest
+  #   model_info:
+  #     display_name: Mistral Small
+  #   litellm_params:
+  #     model: mistral/mistral-small-latest
+  #     api_key: os.environ/MISTRAL_API_KEY
+  # - model_name: mistral/ministral-14b-latest
+  #   model_info:
+  #     display_name: Ministral 14B
+  #   litellm_params:
+  #     model: mistral/ministral-14b-latest
+  #     api_key: os.environ/MISTRAL_API_KEY
+  # - model_name: mistral/ministral-8b-latest
+  #   model_info:
+  #     display_name: Ministral 8B
+  #   litellm_params:
+  #     model: mistral/ministral-8b-latest
+  #     api_key: os.environ/MISTRAL_API_KEY
+  # - model_name: mistral/ministral-3b-latest
+  #   model_info:
+  #     display_name: Ministral 3B
+  #   litellm_params:
+  #     model: mistral/ministral-3b-latest
+  #     api_key: os.environ/MISTRAL_API_KEY
+  # - model_name: mistral/codestral-latest
+  #   model_info:
+  #     display_name: Codestral
+  #   litellm_params:
+  #     model: mistral/codestral-latest
+  #     api_key: os.environ/MISTRAL_API_KEY
   - model_name: mistral/zai-glm-latest
     model_info:
       display_name: GLM (Mistral)
@@ -62,36 +62,36 @@ model_list:
     litellm_params:
       model: mistral/mistral-large-latest
       api_key: os.environ/MISTRAL_VIBE_API_KEY
-  - model_name: vibe/mistral-small-latest
-    model_info:
-      display_name: Mistral Small (Vibe)
-    litellm_params:
-      model: mistral/mistral-small-latest
-      api_key: os.environ/MISTRAL_VIBE_API_KEY
-  - model_name: vibe/ministral-14b-latest
-    model_info:
-      display_name: Ministral 14B (Vibe)
-    litellm_params:
-      model: mistral/ministral-14b-latest
-      api_key: os.environ/MISTRAL_VIBE_API_KEY
-  - model_name: vibe/ministral-8b-latest
-    model_info:
-      display_name: Ministral 8B (Vibe)
-    litellm_params:
-      model: mistral/ministral-8b-latest
-      api_key: os.environ/MISTRAL_VIBE_API_KEY
-  - model_name: vibe/ministral-3b-latest
-    model_info:
-      display_name: Ministral 3B (Vibe)
-    litellm_params:
-      model: mistral/ministral-3b-latest
-      api_key: os.environ/MISTRAL_VIBE_API_KEY
-  - model_name: vibe/codestral-latest
-    model_info:
-      display_name: Codestral (Vibe)
-    litellm_params:
-      model: mistral/codestral-latest
-      api_key: os.environ/MISTRAL_VIBE_API_KEY
+  # - model_name: vibe/mistral-small-latest
+  #   model_info:
+  #     display_name: Mistral Small (Vibe)
+  #   litellm_params:
+  #     model: mistral/mistral-small-latest
+  #     api_key: os.environ/MISTRAL_VIBE_API_KEY
+  # - model_name: vibe/ministral-14b-latest
+  #   model_info:
+  #     display_name: Ministral 14B (Vibe)
+  #   litellm_params:
+  #     model: mistral/ministral-14b-latest
+  #     api_key: os.environ/MISTRAL_VIBE_API_KEY
+  # - model_name: vibe/ministral-8b-latest
+  #   model_info:
+  #     display_name: Ministral 8B (Vibe)
+  #   litellm_params:
+  #     model: mistral/ministral-8b-latest
+  #     api_key: os.environ/MISTRAL_VIBE_API_KEY
+  # - model_name: vibe/ministral-3b-latest
+  #   model_info:
+  #     display_name: Ministral 3B (Vibe)
+  #   litellm_params:
+  #     model: mistral/ministral-3b-latest
+  #     api_key: os.environ/MISTRAL_VIBE_API_KEY
+  # - model_name: vibe/codestral-latest
+  #   model_info:
+  #     display_name: Codestral (Vibe)
+  #   litellm_params:
+  #     model: mistral/codestral-latest
+  #     api_key: os.environ/MISTRAL_VIBE_API_KEY
   - model_name: vibe/zai-glm-latest
     model_info:
       display_name: GLM (Vibe)
@@ -112,27 +112,29 @@ model_list:
       api_key: os.environ/MISTRAL_VIBE_API_KEY
 
   # Bedrock
-  - model_name: Minimax M2.5 (AWS)
-    litellm_params:
-      model: bedrock/minimax.minimax-m2.5
-      aws_region_name: eu-west-2
-  - model_name: Qwen3 Coder Next (AWS)
-    litellm_params:
-      model: bedrock/qwen.qwen3-coder-next
-      aws_region_name: eu-west-2
-  - model_name: Kimi K2.5 (AWS)
-    litellm_params:
-      model: bedrock/moonshotai.kimi-k2.5
-      aws_region_name: eu-west-2
+  # - model_name: Minimax M2.5 (AWS)
+  #   litellm_params:
+  #     model: bedrock/minimax.minimax-m2.5
+  #     aws_region_name: eu-west-2
+  # - model_name: Qwen3 Coder Next (AWS)
+  #   litellm_params:
+  #     model: bedrock/qwen.qwen3-coder-next
+  #     aws_region_name: eu-west-2
+  # - model_name: Kimi K2.5 (AWS)
+  #   litellm_params:
+  #     model: bedrock/moonshotai.kimi-k2.5
+  #     aws_region_name: eu-west-2
 
   # DeepSeek
   - model_name: deepseek-flash
     model_info:
-      display_name: Cheap (DeepSeek Flash)
+      display_name: DeepSeek Flash
     litellm_params:
       model: deepseek/deepseek-flash
       api_key: os.environ/DEEPSEEK_API_KEY
   - model_name: deepseek-v4-pro
+    model_info:
+      display_name: DeepSeek Pro
     litellm_params:
       model: deepseek/deepseek-v4-pro
       api_key: os.environ/DEEPSEEK_API_KEY
