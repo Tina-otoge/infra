@@ -1,4 +1,4 @@
 - name: sshd reload
   systemd:
-    name: sshd
+    name: "{{ users_sshd_service }}"
     state: reloaded

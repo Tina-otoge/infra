@@ -5,6 +5,9 @@ server_tasks_disabled:
   - caddy
   - cockpit
 
+users:
+  - "{{ raphael_user | combine({'ssh_from': addresses.laffey_ii}) }}"
+
 caddy_enabled: false
 
 quadlets:

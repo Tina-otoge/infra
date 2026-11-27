@@ -26,3 +26,5 @@ users_local_addresses: >-
   }}
 
 users_sshd_config: /etc/ssh/sshd_config.d/60-users.conf
+
+users_sshd_service: "{{ 'sshd' if ansible_facts.os_family == 'RedHat' else 'ssh' }}"

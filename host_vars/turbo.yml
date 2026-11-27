@@ -13,6 +13,9 @@ packages:
 server_roles_extra:
   - dnsmasq
 
+users:
+  - "{{ raphael_user | combine({'ssh_from': addresses.laffey_ii}) }}"
+
 http_domain: turbo.tina.moe
 
 hosts_map:

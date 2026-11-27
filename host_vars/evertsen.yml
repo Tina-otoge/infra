@@ -23,6 +23,9 @@ server_tasks_disabled:
   - caddy
   - cockpit
 
+users:
+  - "{{ raphael_user | combine({'ssh_from': addresses.laffey_ii}) }}"
+
 caddy_disable_common_loggers: true
 
 caddy_entries:
