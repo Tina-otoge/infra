@@ -3,6 +3,10 @@ model_list:
   - model_name: mistral/large-latest
     model_info:
       display_name: Mistral Large
+      # Cost map claims max_output_tokens = 1M for mistral-large-latest, but
+      # Mistral rejects max_tokens above 262144 completion tokens.
+      max_input_tokens: 1048576
+      max_output_tokens: 262144
     litellm_params:
       model: mistral/mistral-large-latest
       api_key: os.environ/MISTRAL_API_KEY
@@ -59,6 +63,8 @@ model_list:
   - model_name: vibe/large-latest
     model_info:
       display_name: Mistral Large (Vibe)
+      max_input_tokens: 1048576
+      max_output_tokens: 262144
     litellm_params:
       model: mistral/mistral-large-latest
       api_key: os.environ/MISTRAL_VIBE_API_KEY
