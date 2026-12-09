@@ -8,8 +8,8 @@
     path: /etc/polkit-1/rules.d
     state: directory
     owner: root
-    group: root
-    mode: u=rwx,g=rx,o=rx
+    group: polkitd
+    mode: u=rwx,g=rx,o=-----
   when:
     - ansible_os_family == 'RedHat'
     - "'fwupd' in ansible_facts.packages"
