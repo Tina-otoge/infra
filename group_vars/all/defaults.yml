@@ -22,6 +22,7 @@ server_tasks_base:
   # Services
   - firewall
   - fail2ban
+  - fwupd-refresh
   - login_hook
   - cockpit
   - users_fstab

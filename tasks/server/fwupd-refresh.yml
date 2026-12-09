@@ -1,0 +1,26 @@
+- name: Gather installed package facts for fwupd
+  package_facts:
+    manager: auto
+  when: ansible_os_family == 'RedHat'
+
+- name: Ensure polkit rules directory exists for fwupd
+  file:
+    path: /etc/polkit-1/rules.d
+    state: directory
+    owner: root
+    group: root
+    mode: u=rwx,g=rx,o=rx
+  when:
+    - ansible_os_family == 'RedHat'
+    - "'fwupd' in ansible_facts.packages"
+
+- name: Authorize fwupd refresh for its service user
+  template:
+    src: fwupd-refresh.rules.j2
+    dest: /etc/polkit-1/rules.d/60-fwupd-refresh.rules
+    owner: root
+    group: root
+    mode: u=rw,g=r,o=r
+  when:
+    - ansible_os_family == 'RedHat'
+    - "'fwupd' in ansible_facts.packages"
