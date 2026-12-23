@@ -17,6 +17,20 @@
     state: directory
     mode: 'u=rwx,g=rx,o=rx'
 
+- name: Ensure LiteLLM vibe-credits data directory exists
+  file:
+    path: "{{ litellm_vibe_credits_data_dir }}"
+    state: directory
+    mode: 'u=rwx,g=rx,o=rx'
+
+- name: Clone vibe-api-as-vibe-credits plugin for LiteLLM
+  git:
+    repo: "{{ litellm_vibe_credits_repo }}"
+    dest: "{{ litellm_vibe_credits_dir }}"
+    version: "{{ litellm_vibe_credits_version }}"
+    force: true
+  notify: restart litellm
+
 - name: Deploy LiteLLM configuration
   copy:
     src: litellm.yaml

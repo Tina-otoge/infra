@@ -1,14 +1,30 @@
 model_list:
   # Mistral
-  - model_name: mistral/large-latest
+  - model_name: mistral/mistral-4-large
     model_info:
-      display_name: Mistral Large
-      # Cost map claims max_output_tokens = 1M for mistral-large-latest, but
+      display_name: Mistral Large 4
+      # Cost map claims max_output_tokens = 1M for Mistral Large, but
       # Mistral rejects max_tokens above 262144 completion tokens.
       max_input_tokens: 1048576
       max_output_tokens: 262144
     litellm_params:
-      model: mistral/mistral-large-latest
+      model: mistral/mistral-large-4-0
+      api_key: os.environ/MISTRAL_API_KEY
+  - model_name: mistral/mistral-5-flash
+    model_info:
+      display_name: Mistral 5 Flash
+      max_input_tokens: 1048576
+      max_output_tokens: 262144
+    litellm_params:
+      model: mistral/mistral-5-flash
+      api_key: os.environ/MISTRAL_API_KEY
+  - model_name: mistral/mistral-5-nano
+    model_info:
+      display_name: Mistral 5 Nano
+      max_input_tokens: 1048576
+      max_output_tokens: 262144
+    litellm_params:
+      model: mistral/mistral-5-nano
       api_key: os.environ/MISTRAL_API_KEY
   # - model_name: mistral/small-latest
   #   model_info:
@@ -60,13 +76,29 @@ model_list:
       api_key: os.environ/MISTRAL_API_KEY
 
   # Mistral Vibe
-  - model_name: vibe/large-latest
+  - model_name: vibe/mistral-4-large
     model_info:
-      display_name: Mistral Large (Vibe)
+      display_name: Mistral Large 4 (Vibe)
       max_input_tokens: 1048576
-      max_output_tokens: 262144
+      max_output_tokens: 131072
     litellm_params:
-      model: mistral/mistral-large-latest
+      model: vibe/mistral-large-4-0
+      api_key: os.environ/MISTRAL_VIBE_API_KEY
+  - model_name: vibe/mistral-5-flash
+    model_info:
+      display_name: Mistral 5 Flash (Vibe)
+      max_input_tokens: 1048576
+      max_output_tokens: 131072
+    litellm_params:
+      model: vibe/mistral-5-flash
+      api_key: os.environ/MISTRAL_VIBE_API_KEY
+  - model_name: vibe/mistral-5-nano
+    model_info:
+      display_name: Mistral 5 Nano (Vibe)
+      max_input_tokens: 1048576
+      max_output_tokens: 131072
+    litellm_params:
+      model: vibe/mistral-5-nano
       api_key: os.environ/MISTRAL_VIBE_API_KEY
   # - model_name: vibe/mistral-small-latest
   #   model_info:
@@ -102,19 +134,19 @@ model_list:
     model_info:
       display_name: GLM (Vibe)
     litellm_params:
-      model: mistral/zai-glm-latest
+      model: vibe/zai-glm-5-3
       api_key: os.environ/MISTRAL_VIBE_API_KEY
   - model_name: vibe/zai-glm-flash
     model_info:
       display_name: GLM Flash (Vibe)
     litellm_params:
-      model: mistral/zai-glm-5-3-flash
+      model: vibe/zai-glm-5-3-flash
       api_key: os.environ/MISTRAL_VIBE_API_KEY
   - model_name: vibe/deepseek-flash
     model_info:
       display_name: DeepSeek Flash (Vibe)
     litellm_params:
-      model: mistral/deepseek-v4-1-flash-1017
+      model: vibe/deepseek-v4-1-flash-1017
       api_key: os.environ/MISTRAL_VIBE_API_KEY
 
   # Bedrock
@@ -159,11 +191,35 @@ model_list:
       model: moonshot/kimi-k3.1-pro
       api_key: os.environ/MOONSHOT_API_KEY
 
+  # Anthropic, for Claude Code on a Claude subscription. No api_key on purpose:
+  # LiteLLM then forwards the caller's subscription OAuth token. Adding a key
+  # here, or ANTHROPIC_API_KEY to the container, would silently bill API
+  # credits whenever a request arrives without a subscription token.
+  # https://docs.litellm.ai/docs/tutorials/claude_code_max_subscription
+  - model_name: claude-*
+    litellm_params:
+      model: anthropic/claude-*
+  - model_name: anthropic/*
+    litellm_params:
+      model: anthropic/*
+
 litellm_settings:
   # Drop OpenAI params the target model doesn't support instead of erroring
   drop_params: true
+  custom_provider_map:
+    - provider: vibe
+      custom_handler: vibe_credits.handler.vibe_handler
+  callbacks:
+    - vibe_credits.proxy.usage_logger
 
 general_settings:
+  always_include_stream_usage: true
+  # Claude Code auto mode asks the API to review risky tool calls. Anthropic does
+  # that for claude-* routes; for the vibe/DeepSeek ones LiteLLM reviews them
+  # with this model instead, or Claude Code asks the user about every action.
+  # Not a Claude model: the proxy's own calls carry no subscription token.
+  # https://code.claude.com/docs/en/llm-gateway-protocol#beta-header-and-body-field-pairs
+  safeguards_classifier_model: vibe/mistral-5-nano
   master_key: os.environ/LITELLM_MASTER_KEY
   database_url: "postgresql://litellm:litellm@systemd-litellm-db:5432/litellm"
   store_model_in_db: true

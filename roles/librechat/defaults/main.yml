@@ -1,2 +1,6 @@
 librechat_config_dir: "{{ ansible_facts.user_dir }}/.config/librechat"
 litellm_config_dir: "{{ ansible_facts.user_dir }}/.config/litellm"
+litellm_vibe_credits_repo: git@github.com:Tina-otoge/vibe-api-as-vibe-credits.git
+litellm_vibe_credits_version: master
+litellm_vibe_credits_dir: "{{ litellm_config_dir }}/vibe-api-as-vibe-credits"
+litellm_vibe_credits_data_dir: "{{ ansible_facts.user_dir }}/.local/share/litellm/vibe-credits"

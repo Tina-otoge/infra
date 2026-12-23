@@ -210,8 +210,13 @@ quadlets:
     network: librechat.network
     network_alias: litellm
     env_file: "{{ ansible_facts.user_dir }}/.local/share/litellm/litellm.env"
+    env:
+      PYTHONPATH: /app/config/vibe-api-as-vibe-credits
+      XDG_CONFIG_HOME: /app/vibe-credits
+      VIBE_CREDITS_LEDGER: /app/vibe-credits/usage.sqlite3
     volumes:
       - "{{ ansible_facts.user_dir }}/.config/litellm:/app/config"
+      - "{{ ansible_facts.user_dir }}/.local/share/litellm/vibe-credits:/app/vibe-credits:U"
     exec: --config /app/config/config.yaml --port 4000
     ports:
       - "{{ loopback_ip }}:{{ ports.litellm }}:4000"
