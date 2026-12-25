@@ -1,0 +1,11 @@
+- name: Ensure headscale config directory exists
+  file:
+    path: "{{ ansible_facts.user_dir }}/.config/headscale"
+    state: directory
+    mode: u=rwx,g=rx,o=rx
+
+- name: Install headscale config
+  template:
+    src: config.yaml.j2
+    dest: "{{ ansible_facts.user_dir }}/.config/headscale/config.yaml"
+    mode: u=rw,g=r,o=r

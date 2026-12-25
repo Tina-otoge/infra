@@ -45,6 +45,12 @@
       tags: always
       when: "'etcd' in quadlets"
     - include_role:
+        name: headscale
+        apply:
+          tags: headscale
+      tags: always
+      when: "'headscale' in quadlets"
+    - include_role:
         name: versitygw
         apply:
           tags: versitygw
